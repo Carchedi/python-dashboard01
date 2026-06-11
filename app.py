@@ -56,9 +56,7 @@ st.markdown("""
 # ── Dados ────────────────────────────────────────────────────────────────────
 @st.cache_data
 def carregar_dados():
-    df_2025 = pd.read_csv("dados/acidentes_2025.csv", encoding="latin1", sep=";")
-    df_2026 = pd.read_csv("dados/acidentes_2026.csv", encoding="latin1", sep=";")
-    df = pd.concat([df_2025, df_2026], ignore_index=True)
+    df = pd.read_csv("dados_publicos/acidentes.csv", sep=";", encoding="latin1")
 
     df["data_inversa"] = pd.to_datetime(df["data_inversa"])
 
